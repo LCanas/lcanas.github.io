@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liane S. Canas</title>
+  <meta name="claude:search" content="Researcher at King's College London developing machine learning models that detect disease earlier and predict how it will progress.">
+  <meta name="description" content="Researcher at King's College London developing machine learning models that detect disease earlier and predict how it will progress.">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="side">
+    <a class="brand" href="index.html"><img src="assets/img/icon.png" alt="" width="240" height="146">Liane S. Canas</a>
+    <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="group"><span>Research</span>
+          <ul>
+            <li><a href="covid-symptoms-study.html">COVID Symptoms Study</a></li>
+            <li><a href="gaussian-processes-for-disease-progression.html">Gaussian Processes for Disease Progression</a></li>
+            <li><a href="disease-progression-deep-learning.html">Disease Progression &amp; Deep Learning</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#software">Software</a></li>
+        <li><a href="student-projects.html">Student projects</a></li>
+        <li><a href="talks.html">Talks</a></li>
+        <li><a href="work-with-me.html">Work with me</a></li>
+      </ul>
+    </nav>
+    <div class="out"><a href="https://github.com/LCanas">GitHub</a><br><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Google Scholar</a><br><a href="https://www.linkedin.com/in/liane-canas-8432717b/">LinkedIn</a><br><a href="https://www.kcl.ac.uk/people/liane-canas">King's profile</a></div>
+  </header>
+
+  <main id="content">
+    <section class="hero">
+      <div class="intro">
+        <div><h1>Liane S. Canas</h1>
+        <p class="role">AI+ Academic Senior Fellow, King's College London</p>
+        </div><div>
+        <p class="lead">I develop machine learning models that help detect disease earlier and predict how it will progress.</p>
+        <p class="more-lead">My work combines imaging, clinical and self-reported data, with applications in dementia, infectious disease and preventative health.</p>
+        <div class="actions">
+          <a class="btn" href="work-with-me.html">Collaborate with me</a>
+          <a class="btn quiet" href="#research">View my research</a>
+        </div></div>
+      </div>
+      <div class="sde">
+        <div class="models" role="group" aria-label="Choose a model">
+          <button type="button" data-model="gp" aria-pressed="true">Gaussian process</button>
+          <button type="button" data-model="sde" aria-pressed="false">Stochastic differential equation</button>
+        </div>
+        <canvas id="sde" role="img" aria-label="Gaussian process fitted to a few measurements, with a band showing its uncertainty"></canvas>
+        <div class="bar">
+          <div><output id="sde-count" aria-live="polite"></output>
+          <p id="sde-text"></p></div>
+          <div class="actions">
+            <button class="btn" type="button" id="sde-act">Add a measurement</button>
+            <button class="btn quiet" type="button" id="sde-new">New person</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="home">
+      <section id="research">
+        <h2>Research areas</h2>
+        <div class="areas">
+          <article class="area">
+            <img src="assets/img/covid-symptoms-radar.png" alt="Radar chart of COVID-19 symptoms" width="574" height="424">
+            <h3><a href="covid-symptoms-study.html">Early detection of infectious disease</a></h3>
+            <p>Bayesian models that estimate the probability of COVID-19 from one to three days of self-reported symptoms, and profile long COVID across variants.</p>
+          </article>
+          <article class="area">
+            <img src="assets/img/gaussian-process.png" alt="Gaussian process curves passing through three observations" width="572" height="422">
+            <h3><a href="gaussian-processes-for-disease-progression.html">Diagnosis and staging of rare dementias</a></h3>
+            <p>Gaussian process models that learn from small imaging datasets to stage prion disease and distinguish it from other dementias.</p>
+          </article>
+          <article class="area">
+            <img src="assets/img/disease-timeline.png" alt="Brain scans above a timeline from disease onset to outcome" width="572" height="426">
+            <h3><a href="disease-progression-deep-learning.html">Prognosis from imaging and clinical data</a></h3>
+            <p>Deep learning models that combine MRI and clinical records to forecast how tuberculous meningitis will progress in each patient.</p>
+          </article>
+          <article class="area">
+            <img src="assets/img/ageing-profiling.png" alt="Three figures showing organs changing with age" width="574" height="520">
+            <h3><a href="https://www.kcl.ac.uk/meet-dr-liane-dos-santos-canas">Ageing and preventative health</a></h3>
+            <p>Models of how each person ages, tracking change across organs to identify risk before symptoms appear. This is the focus of my AI+ Fellowship.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected publications</h2>
+        <ul class="papers-home">
+          <li><img src="assets/img/tbm-pipeline.png" alt="Patient timeline from the paper" width="880" height="496"><div><a href="https://doi.org/10.1038/s41598-024-68308-8">Computer-aided prognosis of tuberculous meningitis combining imaging and non-imaging data</a><em>Scientific Reports, 2024</em><p>Forecasts disease progression from MRI and clinical data, and is designed to cope with missing data.</p></div></li>
+          <li><img src="assets/img/paper-post-covid.png" alt="Symptoms linked to long COVID clusters" width="600" height="606"><div><a href="https://doi.org/10.1016/S2589-7500(23)00056-0">Profiling post-COVID-19 condition across different variants of SARS-CoV-2</a><em>The Lancet Digital Health, 2023</em><p>Identifies distinct long COVID symptom profiles by viral variant and vaccination status.</p></div></li>
+          <li><img src="assets/img/paper-early-detection.png" alt="Radar charts of symptoms by age group" width="726" height="642"><div><a href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500%2821%2900131-X/fulltext">Early detection of COVID-19 in the UK using self-reported symptoms</a><em>The Lancet Digital Health, 2021</em><p>Predicts the probability of infection from one to three days of self-reported symptoms.</p></div></li>
+          <li><img src="assets/img/paper-prion-diagnosis.png" alt="Predicted against actual disease stage" width="726" height="372"><div><a href="https://www.sciencedirect.com/science/article/pii/S2213158219303985">Prion disease diagnosis using subject-specific imaging biomarkers within a multi-kernel Gaussian process</a><em>NeuroImage: Clinical, 2019</em><p>Stages prion disease from brain imaging and helps distinguish it from other forms of dementia.</p></div></li>
+        </ul>
+        <p class="more"><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Full list on Google Scholar</a></p>
+      </section>
+
+      <section id="software">
+        <h2>Software</h2>
+        <ul class="tools">
+          <li><h3 class="app"><img src="assets/img/xnat-brain-qc.png" alt="" width="256" height="256">XNAT Brain QC</h3>
+            <p>A desktop app to review, label and quality-check MRI scans stored in XNAT, with segmentation overlays, 3D views, automatic checks and reports. For Windows and Mac (Apple silicon). For research and education only.</p>
+            <a href="mailto:liane.dos_santos_canas@kcl.ac.uk?subject=XNAT%20Brain%20QC">Request a copy</a>
+            <!-- TODO Liane: once the app is in a public release, replace the "Request a copy" line above with:
+            <span><a href="https://github.com/LCanas/xnat-brain-qc/releases/latest/download/XNAT_QC.exe">Windows</a><br>
+            <a href="https://github.com/LCanas/xnat-brain-qc/releases/latest/download/XNAT_BRAIN_QC.dmg">Mac</a></span> --></li>
+          <li><h3>Graph-Based Brain Heritability</h3>
+            <p>A graph neural network that uses twin data to map how heritable the structure of the brain is.</p>
+            <a href="https://github.com/LCanas/Graph-based-BrainHeritability">GitHub</a></li>
+          <li><h3>COVID Validation Study</h3>
+            <p>Models from a study testing a digital COVID-19 diagnosis from reported symptoms. Fork of the ZOE repository.</p>
+            <a href="https://github.com/LCanas/covid-validation-study">GitHub</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Talks</h2>
+        <div class="split flip talk-home">
+          <button class="video" type="button" data-id="gUR6CHPv6iQ" aria-label="Play video: Next Generation Preventative Healthcare"><img src="assets/img/video-ai-frontiers.jpg" alt=""></button>
+          <div>
+            <h3>Next-generation preventative healthcare: trajectory modelling for improved personalised health management</h3>
+            <p>AI Frontiers, King's Institute for Artificial Intelligence, February 2026</p>
+            <a class="btn quiet" href="talks.html">See all talks</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="invite">
+      <h2>Collaboration and consultancy</h2>
+      <p style="max-width:40em;margin-bottom:26px">I am open to joint research projects, grant applications and independent advice on health AI.</p>
+      <a class="btn" href="work-with-me.html">Collaborate with me</a>
+    </section>
+  </main>
+
+  <footer>
+    <ul class="links">
+      <li><a href="mailto:liane.dos_santos_canas@kcl.ac.uk">liane.dos_santos_canas@kcl.ac.uk</a></li>
+      <li><a href="https://github.com/LCanas">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/liane-canas-8432717b/">LinkedIn</a></li>
+      <li><a href="https://www.kcl.ac.uk/people/liane-canas">King's profile</a></li>
+      <!-- <li><a href="https://orcid.org/YOUR-ORCID-ID">ORCID</a></li> -->
+      <!-- <li><a href="assets/liane-canas-cv.pdf">CV (PDF)</a></li> -->
+    </ul>
+    <p>© 2026 Liane S. Canas</p>
+  </footer>
+  <script src="assets/site.js"></script>
+  <script src="assets/sde.js"></script>
+</body>
+</html>

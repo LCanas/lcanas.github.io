@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COVID Symptoms Study | Liane S. Canas</title>
+  <meta name="claude:search" content="Early detection of COVID-19 and profiling of long COVID from self-reported symptoms in the COVID Symptom Study app.">
+  <meta name="description" content="Early detection of COVID-19 and profiling of long COVID from self-reported symptoms in the COVID Symptom Study app.">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="side">
+    <a class="brand" href="index.html"><img src="assets/img/icon.png" alt="" width="240" height="146">Liane S. Canas</a>
+    <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="group"><span>Research</span>
+          <ul>
+            <li><a href="covid-symptoms-study.html" aria-current="page">COVID Symptoms Study</a></li>
+            <li><a href="gaussian-processes-for-disease-progression.html">Gaussian Processes for Disease Progression</a></li>
+            <li><a href="disease-progression-deep-learning.html">Disease Progression &amp; Deep Learning</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#software">Software</a></li>
+        <li><a href="student-projects.html">Student projects</a></li>
+        <li><a href="talks.html">Talks</a></li>
+        <li><a href="work-with-me.html">Work with me</a></li>
+      </ul>
+    </nav>
+    <div class="out"><a href="https://github.com/LCanas">GitHub</a><br><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Google Scholar</a><br><a href="https://www.linkedin.com/in/liane-canas-8432717b/">LinkedIn</a><br><a href="https://www.kcl.ac.uk/people/liane-canas">King's profile</a></div>
+  </header>
+
+  <main id="content">
+    <div class="title"><h1>COVID symptoms analysis</h1></div>
+    <section class="band"><div class="split" style="--fig:.8fr">
+      <div>
+        <p>COVID symptoms analysis is part of the work developed in collaboration between King's College London, Harvard Medical School and <a href="https://health-study.joinzoe.com/data">ZOE Limited</a> to understand COVID symptoms and their impact on the population and healthcare. It is a population-based study for disease monitoring that uses data collected via a mobile app.</p>
+        <p>The <b>COVID-19 Symptom Study app</b> was developed by the health science company ZOE to collect the symptoms of COVID-19 patients and, among other research questions, to develop <b>diagnostic and monitoring tools</b> based on self-reported symptoms (<a href="https://pubmed.ncbi.nlm.nih.gov/32393804/">Menni et al., 2020</a>).</p>
+      </div>
+      <img src="assets/img/covid-overview.png" alt="Illustration of people with different COVID-19 variants and uncertain outcomes" width="572" height="502">
+    </div></section>
+    <div class="wrap">
+      <h2 class="label">Main projects</h2>
+      <section class="project">
+        <h2>Early detection of COVID&#8209;19 in the UK using self-reported symptoms</h2>
+        <p>We developed a <b>Bayesian framework</b> to predict a positive COVID-19 diagnosis from the information entered in the app. The approach models the correlation between the markers provided by the app, including pre-existing conditions and symptoms, and provides <b>a probabilistic label</b> of the subject's status.</p>
+        <p class="source">Published in The Lancet Digital Health: <a href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500%2821%2900131-X/fulltext">Early detection of COVID-19 in the UK using self-reported symptoms: a large-scale, prospective, epidemiological surveillance study</a></p>
+        <h3>Feature relevance</h3>
+        <div class="split" style="--fig:1.45fr">
+          <div>
+            <h4>By age</h4>
+            <ul><li>Younger individuals mostly report <b>loss of smell</b> (neurological) and respiratory symptoms.</li><li>Older individuals show a higher incidence of <b>gastrointestinal symptoms</b>.</li></ul>
+            <h4>By gender</h4>
+            <ul><li>Male individuals report a wider range of symptoms, with a <b>high incidence of cardiac, respiratory</b> and flu-like symptoms.</li></ul>
+            <h4>By occupation</h4>
+            <ul><li>Healthcare workers show a <b>wider range</b> of symptoms selected by the model as relevant.</li></ul>
+          </div>
+          <img src="assets/img/symptom-relevance.png" alt="Four radar charts of symptom relevance, one for each age group from 16 to over 80" width="880" height="780">
+        </div>
+        <h3>Prediction uncertainty</h3>
+        <div class="split" style="--fig:1.45fr">
+          <div>
+            <p>Because the model is Bayesian, the likelihood of its predictions can be used as a measure of how certain it is.</p>
+            <h4>Younger to middle-aged patients</h4>
+            <ul><li>There is little difference in performance between 2 and 3 days of symptoms.</li></ul>
+            <h4>Older patients</h4>
+            <ul><li>The model is more certain, but <b>benefits strongly from 3 days of symptoms</b>.</li></ul>
+          </div>
+          <img src="assets/img/prediction-uncertainty.png" alt="Four distributions of prediction likelihood by age group, after 24, 48 and 72 hours of symptoms" width="880" height="638">
+        </div>
+      </section>
+      <section class="project">
+        <h2>Profiling post-COVID syndrome across different variants of SARS-CoV-2</h2>
+        <p>This project aims to:</p>
+        <ul><li><b>Assess differences in symptom profiles</b> and duration for post-COVID-19 syndrome (PCS).</li><li>Assess whether PCS symptom profiles vary with SARS-CoV-2 variants and an individual's vaccination status at the time of infection.</li></ul>
+        <p class="source">Published in The Lancet Digital Health: <a href="https://doi.org/10.1016/S2589-7500(23)00056-0">Profiling post-COVID-19 condition across different variants of SARS-CoV-2</a></p>
+        <h3>Main symptom clusters per variant</h3>
+        <div class="split" style="--fig:1.45fr">
+          <div>
+            <h4>Wild-type, unvaccinated: four symptom clusters</h4>
+            <ul><li>The largest, wild-A (n=138, 51%), was characterised by upper respiratory and central neurological symptoms.</li><li>Wild-D (n=37, 14%) showed abdominal symptoms, as well as the central neurological (headache and anosmia) and upper respiratory (sore throat) symptoms common to other clusters.</li></ul>
+            <h4>Alpha variant, unvaccinated: seven symptom clusters</h4>
+            <ul><li>The largest, alpha-A (n=47, 30%), was dominated by anosmia. The smallest, alpha-G (n=13, 8%), was highly heterogeneous and polysymptomatic.</li><li>These clusters were difficult to optimise because of the smaller sample size.</li></ul>
+            <h4>Delta variant, vaccinated: five symptom clusters</h4>
+            <ul><li>The largest, delta-A (n=431, 49%), included mainly central neurological symptoms, similar to alpha.</li><li>The smallest, delta-E (n=80, 9%), contained predominantly abdominal symptoms.</li></ul>
+          </div>
+          <figure><img src="assets/img/symptom-clusters.png" alt="Flow diagram linking symptoms to the four wild-type clusters, above bar charts ranking symptoms within each cluster" width="880" height="1290"><figcaption>Main clusters for the wild-type variant. The other clusters are in the <a href="https://doi.org/10.1016/S2589-7500(23)00056-0">published paper</a>.</figcaption></figure>
+        </div>
+      </section>
+      <h2 class="label" style="margin-top:24px">Other projects</h2>
+      <div class="papers">
+        <article><div class="preview"><img src="assets/img/paper-post-vaccination.png" alt="First page: Disentangling post-vaccination symptoms from early COVID-19" width="572" height="354"></div><h3>Disentangling post-vaccination from infection symptoms</h3><p><a href="https://www.sciencedirect.com/science/article/pii/S2589537021004934">Disentangling post-vaccination symptoms from early COVID-19</a></p></article>
+        <article><div class="preview"><img src="assets/img/paper-children.png" alt="First page: Post-vaccination infection rates in UK school-aged children" width="572" height="374"></div><h3>Vaccination and infection in children and adolescents</h3><p><a href="https://www.sciencedirect.com/science/article/pii/S2666776222001235">Post-vaccination infection rates and modification of COVID-19 symptoms in vaccinated UK school-aged children and adolescents</a></p></article>
+        <article><div class="preview"><img src="assets/img/paper-long-covid.png" alt="First page: Attributes and predictors of long COVID" width="572" height="328"></div><h3>Long COVID characterisation</h3><p><a href="https://www.nature.com/articles/s41591-021-01292-y">Attributes and predictors of long COVID, Nature Medicine</a></p></article>
+        <article><div class="preview"><img src="assets/img/paper-hotspots.png" alt="First page: Detecting COVID-19 infection hotspots in England" width="572" height="402"></div><h3>Detecting infection hotspots</h3><p><a href="https://www.sciencedirect.com/science/article/pii/S2468266720302693">Detecting COVID-19 infection hotspots in England using large-scale self-reported data from a mobile application</a></p></article>
+      </div>
+    </div>
+    <div class="wrap" style="padding-block:40px 64px"><div class="actions"><a class="btn" href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Other publications</a><a class="btn quiet" href="student-projects.html#previous">Student projects on COVID-19</a></div></div>
+  </main>
+
+  <footer>
+    <ul class="links">
+      <li><a href="mailto:liane.dos_santos_canas@kcl.ac.uk">liane.dos_santos_canas@kcl.ac.uk</a></li>
+      <li><a href="https://github.com/LCanas">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/liane-canas-8432717b/">LinkedIn</a></li>
+      <li><a href="https://www.kcl.ac.uk/people/liane-canas">King's profile</a></li>
+      <!-- <li><a href="https://orcid.org/YOUR-ORCID-ID">ORCID</a></li> -->
+      <!-- <li><a href="assets/liane-canas-cv.pdf">CV (PDF)</a></li> -->
+    </ul>
+    <p>© 2026 Liane S. Canas</p>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>
