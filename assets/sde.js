@@ -1,7 +1,7 @@
 /* Home page: the opening screen and its animations.
 
-   Scrolling moves into the animation: the name and summary fly past, and the chart grows until it fills
-   the window. One model is shown at a time, and the two buttons at the top switch between them.
+   The animation fills the whole window behind the name. Scrolling slides in the side bar.
+   One model is shown at a time, and the two buttons under the chart switch between them.
 
    Gaussian process: fitted to a few noisy measurements of disease severity. The band is two
    standard deviations; the thin lines are functions drawn from the posterior.
@@ -16,7 +16,7 @@
   const HEALTH = '#5fd39a', DISEASE = '#ff7f5c', GP = '#a9c8ff', FONT = '"Archivo Narrow", "Arial Narrow", Arial, sans-serif';
   const $ = id => document.getElementById(id), canvas = $('sde'), c = canvas.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let LEFT = 24, mode = 'gp', frame, points, fits, zs, stage = 0, noise, paths, cut = null, head = 0, zoom = 0, limit = 2, view = { top: 0, bottom: 1 };
+  let LEFT = 24, mode = 'gp', frame, points, fits, zs, stage = 0, noise, paths, cut = null, head = 0, view = { top: 0, bottom: 1 };
 
   const TEXT = {
     gp: ['A Gaussian process learns one person\'s disease progression from a few measurements. The band shows how uncertain it is. Click the chart to add a measurement.', 'Add a measurement', 'New person',
@@ -62,7 +62,7 @@
     points = points.filter(p => Math.abs(p.t - t) > 0.05);        // replaces one taken at about the same time
     if (points.length >= MOST) return;
     points.push({ t, v: Math.max(-1.7, Math.min(1.7, v)) });
-    fitAll(); limit = MOST; play(points.length - 1);
+    fitAll(); play(points.length - 1);
   };
   const drawGP = (w, h, Y, size) => {
     const P = t => LEFT + t * (w - LEFT);
@@ -106,6 +106,10 @@
       c.beginPath(); c.moveTo(X(cut), view.top + 34); c.lineTo(X(cut), view.bottom - 14); c.stroke(); c.setLineDash([]);
       c.font = `600 16px ${FONT}`; c.textAlign = X(cut) > w - 100 ? 'right' : 'left'; c.fillText('Intervention', X(cut), view.top + 24);
     }
+    if (LEFT > w * 0.3) {                                            // the past, leading up to today
+      c.strokeStyle = '#ffffff'; c.globalAlpha = 0.55; c.lineWidth = 2.5; c.beginPath();
+      c.moveTo(0, Y(-1.15)); c.bezierCurveTo(LEFT * 0.45, Y(-1.1), LEFT * 0.7, Y(-0.35), LEFT, Y(START)); c.stroke(); c.globalAlpha = 1;
+    }
     c.lineWidth = 1.3 * size; c.globalCompositeOperation = 'lighter';      // overlapping paths glow
     for (const p of paths) {
       c.strokeStyle = c.fillStyle = p[STEPS] > 0 ? DISEASE : HEALTH;
@@ -126,7 +130,7 @@
   };
 
   /* ---- Shared ---- */
-  const stageBox = document.querySelector('.stage'), intro = document.querySelector('.intro'), panel = document.querySelector('.panel'), bar = panel.querySelector('.bar'), moving = !still;
+  const stageBox = document.querySelector('.stage'), intro = document.querySelector('.intro'), panel = document.querySelector('.panel');
   const middle = () => (view.top + view.bottom) / 2, half = () => (view.bottom - view.top) / 2 - 10;
   const toY = v => middle() - v / MAX * half();
   const draw = () => {
@@ -137,11 +141,17 @@
     c.setTransform(r, 0, 0, r, 0, 0);
     c.clearRect(0, 0, w, h);
     c.lineJoin = 'round';
-    LEFT = mode === 'sde' ? parseFloat(getComputedStyle(panel).paddingLeft) : 0;
-    // the chart starts below the summary and grows to fill the window as you scroll
-    const from = moving ? intro.offsetTop + intro.offsetHeight - 14 : 0;
-    view = { top: from + (Math.min(64, h * 0.1) - from) * zoom, bottom: h - (moving ? 14 + Math.max(20, h - bar.offsetTop - 60) * zoom : 0) };
-    (mode === 'gp' ? drawGP : drawSDE)(w, h, toY, 1 + 0.45 * zoom);
+    // On a wide screen the chart runs behind the text; on a phone it sits below it.
+    const roomy = w > 900, under = intro.offsetTop + intro.offsetHeight - 10, floor = panel.offsetTop + 34;
+    const beside = Math.max(...[...intro.querySelectorAll('h1, .lead')].map(e => e.offsetLeft + e.offsetWidth)) + 34;
+    LEFT = mode === 'gp' ? 0 : roomy ? Math.max(w * 0.5, Math.min(w * 0.74, beside)) : parseFloat(getComputedStyle(panel).paddingLeft);
+    view = { top: roomy ? h * (mode === 'gp' ? 0.2 : 0.05) : under, bottom: floor };
+    (mode === 'gp' ? drawGP : drawSDE)(w, h, toY, roomy ? 1.35 : 1);
+    if (roomy && mode === 'gp') {                                    // keeps the text easy to read
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, 'rgba(13,25,22,.8)'); g.addColorStop(0.7, 'rgba(13,25,22,.62)'); g.addColorStop(1, 'rgba(13,25,22,0)');
+      c.save(); c.translate(0, 0); c.scale(beside * 1.15, under * 1.12); c.fillStyle = g; c.fillRect(0, 0, 1, 1); c.restore();
+    }
   };
   const report = () => {
     const n = Math.min(points.length, Math.ceil(stage));
@@ -153,7 +163,7 @@
   };
   const play = from => {
     cancelAnimationFrame(frame);
-    const target = () => mode === 'gp' ? Math.min(points.length, limit) : STEPS, speed = mode === 'gp' ? 1 / 900 : STEPS / 5200;
+    const target = () => mode === 'gp' ? points.length : STEPS, speed = mode === 'gp' ? 1 / 900 : STEPS / 5200;
     let now = still ? target() : from, last;
     const step = time => {
       const end = Math.max(now, target());
@@ -165,23 +175,16 @@
     };
     frame = requestAnimationFrame(step);
   };
+  // 1 while the animation covers the window, 0 once the side bar is in place
   const scroll = () => {
-    const hero = stageBox.parentElement, top = parseFloat(getComputedStyle(stageBox).top) || 0;
-    const p = Math.max(0, Math.min(1, (top - hero.getBoundingClientRect().top) / ((hero.offsetHeight - stageBox.offsetHeight) * 0.82)));
-    zoom = p * p * (3 - 2 * p);
-    stageBox.style.setProperty('--p', zoom.toFixed(4));
-    intro.style.transform = `scale(${1 + 5 * p * p})`;
-    intro.style.opacity = Math.max(0, 1 - p / 0.42);
-    intro.style.visibility = p < 0.42 ? 'visible' : 'hidden';
-    panel.style.opacity = Math.max(0, Math.min(1, (p - 0.68) / 0.24));
-    stageBox.classList.toggle('in', p > 0.68);
-    const before = limit;
-    limit = Math.max(limit, 2 + Math.floor(p * 3.4));                  // more measurements arrive on the way in
-    if (limit !== before && mode === 'gp') play(stage); else draw();
+    const spare = stageBox.parentElement.offsetHeight - stageBox.offsetHeight;
+    const p = spare > 0 ? Math.max(0, Math.min(1, scrollY / (spare * 0.8))) : 1;
+    document.body.style.setProperty('--p', (1 - p * p * (3 - 2 * p)).toFixed(4));
+    draw();
   };
   const restart = () => {
     if (mode === 'gp') newPerson(); else { cut = null; newNoise(); simulate(); }
-    play(0);
+    play(mode === 'gp' ? 2 : 0);
   };
   const show = m => {
     mode = m;
@@ -201,10 +204,9 @@
     const f = fits[points.length], i = f.sd.slice(0, -3).reduce((m, s, k, a) => s > a[m] ? k : m, 0);
     addPoint(grid[i], f.mean[i] + 0.6 * f.sd[i] * normal());       // measure where the model is least certain
   });
-  $('sde-new').addEventListener('click', () => { limit = MOST; restart(); });
+  $('sde-new').addEventListener('click', restart);
   for (const b of document.querySelectorAll('.models button')) b.addEventListener('click', () => show(b.dataset.model));
-  if (still) limit = MOST;
   newPerson(); show('gp');
-  if (moving) { addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll); document.fonts.ready.then(scroll); scroll(); }
+  addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll); document.fonts.ready.then(scroll); scroll();
   new ResizeObserver(draw).observe(canvas);
 }

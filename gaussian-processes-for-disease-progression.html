@@ -26,7 +26,7 @@
             <li><a href="disease-progression-deep-learning.html">Disease Progression &amp; Deep Learning</a></li>
           </ul>
         </li>
-        <li><a href="index.html#software">Software</a></li>
+        <li><a href="software.html">Software</a></li>
         <li><a href="student-projects.html">Student projects</a></li>
         <li><a href="talks.html">Talks</a></li>
         <li><a href="work-with-me.html">Work with me</a></li>
@@ -37,7 +37,7 @@
 
   <main id="content">
     <div class="title"><h1>Gaussian Processes for Disease Progression</h1></div>
-    <section class="band"><div class="split" style="--fig:.62fr">
+    <section class="band"><div class="split" style="--fig:.6fr">
       <div>
         <p>Prion diseases are a set of <b>very rare neurodegenerative conditions</b> which show a very <b>high rate of progression</b> and highly <b>heterogeneous phenotypes</b>.</p>
         <p>Patients typically die between 6 months and 2 years after onset, which limits the capacity to acquire data and study disease evolution. As a result, prion diseases are often mistaken for other forms of dementia, with a high rate of underdiagnosed cases.</p>
@@ -50,7 +50,7 @@
       <h2 class="label">Main projects</h2>
       <section class="project">
         <h2>Automatic kernel design</h2>
-        <div class="split" style="--fig:1.4fr">
+        <div class="split" style="--fig:.85fr">
           <div>
             <p>A depth-first search approach, combined with a pre-pruned tree structure, is used to identify optimal kernel functions. At each layer of the search tree, a greedy selection algorithm chooses the kernel with the highest score, but the method also allows for the possibility that alternative branches may outperform previous selections in subsequent layers.</p>
             <p>Kernel evaluation relies on a newly introduced energy function, which incorporates model accuracy on a validation set as well as a complexity penalty based on the Bayesian Information Criterion (BIC). This framework uses both performance and model simplicity to guide kernel selection.</p>
@@ -61,7 +61,7 @@
       </section>
       <section class="project">
         <h2>Multi-kernel learning for prion disease</h2>
-        <div class="split" style="--fig:1.2fr">
+        <div class="split" style="--fig:.85fr">
           <div>
             <p>The heterogeneity and rarity of prion disease, and the limited data that result, challenge the accuracy of existing patient staging models. To address these limitations, a stratification model based on Gaussian process (GP) models is proposed, enabling reliable disease staging even with small samples.</p>
             <p>The approach includes a subject-specific, multi-modal feature extraction strategy to normalise biomarker data across individuals and reduce the impact of inter-subject variability. It is compared with alternative feature selection schemes for GP modelling, such as automatic relevance determination (ARD).</p>
@@ -74,7 +74,7 @@
       <section class="project">
         <h2>Differential diagnosis and prognosis of prion disease</h2>
         <h3>Differential diagnosis</h3>
-        <div class="split" style="--fig:1.45fr">
+        <div class="split" style="--fig:.85fr">
           <div>
             <p>Prion diseases are commonly mistaken for other types of dementia, which results in a <b>higher rate of undiagnosed</b> subjects.</p>
             <p>We performed differential diagnosis of prion diseases, including IPD and sCJD, from healthy controls (HC) and young-onset Alzheimer's disease (YOAD).</p>
@@ -83,7 +83,7 @@
           <img src="assets/img/differential-diagnosis.gif" alt="Rotating three-dimensional chart comparing actual and predicted labels for healthy controls, YOAD, sCJD and IPD" width="810" height="630">
         </div>
         <h3>Biomarker modelling and prognosis</h3>
-        <div class="split" style="--fig:1.6fr">
+        <div class="split" style="--fig:.85fr">
           <div>
             <p>Stratifying subjects by symptom severity, or by how close they are to clinical onset, can be <b>interpreted as the subject's prognosis</b>.</p>
             <p>Diagnosing CJD at an early stage <strong>would enable patients to be involved in clinical trials</strong>. This is currently challenging, as patients can die less than 12 months after diagnosis.</p>

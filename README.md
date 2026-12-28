@@ -32,7 +32,7 @@ On GitHub, open a file and press the pencil to edit it in the browser.
 
 - **Figures:** upload an image or GIF to `assets/img`, then change its name in the page.
 - **Video:** MP4 files are smaller and smoother than GIFs. Put them in `assets/video` and copy the `<video>` line from the comment in `student-projects.html`.
-- **XNAT Brain QC:** when the version for sharing is ready, create a public repository named `xnat-brain-qc`, open **Releases > Draft a new release**, attach `XNAT_QC.exe` and `XNAT_BRAIN_QC.dmg` and publish. Then change the "Request a copy" link in `index.html` to the release page. Do not upload the app to this website repository: GitHub blocks files over 100 MiB there.
+- **XNAT Brain QC:** when the version for sharing is ready, create a public repository named `xnat-brain-qc`, open **Releases > Draft a new release**, attach `XNAT_QC.exe` and `XNAT_BRAIN_QC.dmg` and publish. Then change the "Request a copy" link in `software.html` to the release page. Do not upload the app to this website repository: GitHub blocks files over 100 MiB there.
 
 ## To finish
 
