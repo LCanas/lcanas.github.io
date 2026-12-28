@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disease Progression &amp; Deep Learning | Liane S. Canas</title>
+  <meta name="claude:search" content="Deep learning models that combine MRI and clinical data to predict the progression of tuberculous meningitis.">
+  <meta name="description" content="Deep learning models that combine MRI and clinical data to predict the progression of tuberculous meningitis.">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="side">
+    <a class="brand" href="index.html"><img src="assets/img/icon.png" alt="" width="240" height="146">Liane S. Canas</a>
+    <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="group"><span>Research</span>
+          <ul>
+            <li><a href="covid-symptoms-study.html">COVID Symptoms Study</a></li>
+            <li><a href="gaussian-processes-for-disease-progression.html">Gaussian Processes for Disease Progression</a></li>
+            <li><a href="disease-progression-deep-learning.html" aria-current="page">Disease Progression &amp; Deep Learning</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#software">Software</a></li>
+        <li><a href="student-projects.html">Student projects</a></li>
+        <li><a href="talks.html">Talks</a></li>
+        <li><a href="work-with-me.html">Work with me</a></li>
+      </ul>
+    </nav>
+    <div class="out"><a href="https://github.com/LCanas">GitHub</a><br><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Google Scholar</a><br><a href="https://www.linkedin.com/in/liane-canas-8432717b/">LinkedIn</a><br><a href="https://www.kcl.ac.uk/people/liane-canas">King's profile</a></div>
+  </header>
+
+  <main id="content">
+    <div class="title"><h1>Disease Progression &amp; Deep Learning</h1></div>
+    <section class="band"><div class="split" style="--fig:1fr">
+      <p>The most fatal form of tuberculosis (TB), <strong>tuberculous meningitis</strong> (TBM), occurs in 1–5% of those with TB. Diagnosis can be challenging, since its clinical patterns may be indistinguishable from other forms of meningitis. This often leads to delayed treatment and increased mortality. The <strong>patient's prognosis is also challenging</strong>, especially when affected by other conditions and underlying illnesses. Using imaging data, such as MRI, together with clinical data, it is possible to predict the patient's prognosis with artificial intelligence (AI) tools.</p>
+      <img src="assets/img/tbm-scans.png" alt="Three overlapping brain MRI scans showing lesions" width="572" height="308">
+    </div></section>
+    <div class="wrap">
+      <h2 class="label">Main projects</h2>
+      <section class="project">
+        <h2>Unveiling the pathways of TBM</h2>
+        <div class="split flip">
+          <img src="assets/img/tbm-pipeline.png" alt="Timeline of a patient: multi-modal data at each visit, some of it missing, feeds predictions of the next time point and the final outcome" width="880" height="496">
+          <div>
+            <p>This project aims to encode quantitative imaging features and to predict the progression of the disease.</p>
+            <h4>Encoding imaging features</h4>
+            <ul><li>Extract quantitative imaging features with a learning approach that correlates them with the MRC scale.</li><li>Encode the imaging features at each time point&nbsp;t.</li></ul>
+            <h4>Disease progression model</h4>
+            <ul><li>Predict the MRS at the next time point, t+1.</li><li>Anticipate severe neurological events.</li></ul>
+          </div>
+        </div>
+        <p class="source" style="margin-top:28px">Details: <a href="https://doi.org/10.1038/s41598-024-68308-8">Computer-aided prognosis of tuberculous meningitis combining imaging and non-imaging data</a>, Scientific Reports, 2024</p>
+      </section>
+      <h2 class="label" style="margin-top:24px">Other projects</h2>
+      <div class="papers">
+        <article><div class="preview"><img src="assets/img/paper-tbm-cnn.png" alt="First page: Convolutional neural network using magnetic resonance brain imaging to predict outcome from tuberculosis meningitis" width="1460" height="764"></div><h3>Predicting outcome from baseline brain MRI</h3><p><a href="https://doi.org/10.1371/journal.pone.0321655">Convolutional neural network using magnetic resonance brain imaging to predict outcome from tuberculosis meningitis, PLOS One, 2025</a></p></article>
+      </div>
+      <div class="actions" style="padding-block:28px 64px"><a class="btn quiet" href="student-projects.html#tbm">Student project on tuberculous meningitis</a></div>
+    </div>
+  </main>
+
+  <footer>
+    <ul class="links">
+      <li><a href="mailto:liane.dos_santos_canas@kcl.ac.uk">liane.dos_santos_canas@kcl.ac.uk</a></li>
+      <li><a href="https://github.com/LCanas">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/liane-canas-8432717b/">LinkedIn</a></li>
+      <li><a href="https://www.kcl.ac.uk/people/liane-canas">King's profile</a></li>
+    </ul>
+    <p>© 2026 Liane S. Canas</p>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

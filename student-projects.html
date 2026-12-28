@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student projects | Liane S. Canas</title>
+  <meta name="claude:search" content="Student projects on twins, imaging, healthy ageing and COVID-19, supervised by Liane S. Canas.">
+  <meta name="description" content="Student projects on twins, imaging, healthy ageing and COVID-19, supervised by Liane S. Canas.">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="side">
+    <a class="brand" href="index.html"><img src="assets/img/icon.png" alt="" width="240" height="146">Liane S. Canas</a>
+    <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="group"><span>Research</span>
+          <ul>
+            <li><a href="covid-symptoms-study.html">COVID Symptoms Study</a></li>
+            <li><a href="gaussian-processes-for-disease-progression.html">Gaussian Processes for Disease Progression</a></li>
+            <li><a href="disease-progression-deep-learning.html">Disease Progression &amp; Deep Learning</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#software">Software</a></li>
+        <li><a href="student-projects.html" aria-current="page">Student projects</a></li>
+        <li><a href="talks.html">Talks</a></li>
+        <li><a href="work-with-me.html">Work with me</a></li>
+      </ul>
+    </nav>
+    <div class="out"><a href="https://github.com/LCanas">GitHub</a><br><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Google Scholar</a><br><a href="https://www.linkedin.com/in/liane-canas-8432717b/">LinkedIn</a><br><a href="https://www.kcl.ac.uk/people/liane-canas">King's profile</a></div>
+  </header>
+
+  <main id="content">
+    <div class="title"><h1>Student projects</h1></div>
+    <div class="wrap">
+      <details class="status" id="previous">
+        <summary><h2>Previous</h2><span>Seven projects on twins, tuberculous meningitis and COVID-19</span></summary>
+        <section class="topic" id="twins">
+          <h3>Twins, heart and brain</h3>
+          <article class="proj">
+            <a class="zoom" href="assets/img/project-heart-brain.png" aria-label="Enlarge the figure: Exploring heart and brain ageing using multi-organ MRI"><img src="assets/img/project-heart-brain.png" alt="Two twins compared, with brain and heart MRI for each and arrows linking the heart and the brain" width="1377" height="658"></a>
+            <div>
+              <h4>Exploring heart and brain ageing using multi-organ MRI</h4>
+              <p class="who">Eun Cho, 2026. With Jon Cleary, Marc Modat and Pier-Giorgio Masci.</p>
+              <p>A person's organs can look older or younger than their real age. This project asks whether the heart and the brain of the same person age together.</p>
+              <p>Machine learning models estimate the age of each organ from MRI measurements. The gap between that estimate and the person's real age is then compared between organs, and between identical and non-identical twins, to see how much of it is inherited.</p>
+              <p class="meth"><strong>Methods:</strong> organ age models, age gap analysis, twin heritability</p>
+            </div>
+          </article>
+          <article class="proj">
+            <a class="zoom" href="assets/img/project-heart-vessels.jpg" aria-label="Enlarge the figure: Testing the coupling of heart and brain vessels"><img src="assets/img/project-heart-vessels.jpg" alt="Brain MRI, brain arteries and heart MRI from one person" width="975" height="1185"></a>
+            <div>
+              <h4>Testing the coupling of heart and brain vessels</h4>
+              <p class="who">Lee Hok Lam, 2026. With Jon Cleary, Marc Modat and Pier-Giorgio Masci.</p>
+              <p>Heart disease and disease of the brain's vessels often occur together. This project asks whether they share one biological process, or simply both change with age.</p>
+              <p>People are grouped by their heart and vessel measurements, and twins are used to separate genetic from environmental influences. A causal graph then sets out the possible routes from heart to brain.</p>
+              <p class="meth"><strong>Methods:</strong> Gaussian process latent variable model, twin (ACE) modelling, causal graphs</p>
+            </div>
+          </article>
+          <article class="proj">
+            <a class="zoom" href="assets/img/project-heritability.png" aria-label="Enlarge the figure: Geometric deep learning for brain heritability"><img src="assets/img/project-heritability.png" alt="Twin brain scans and clinical data feed a graph neural network, which separates brain regions shaped by environment from those shaped by genes" width="1115" height="457"></a>
+            <div>
+              <h4>Geometric deep learning for brain heritability</h4>
+              <p class="who">Kosiasochukwu Uchemdi Uzoka, 2026. With Marc Modat.</p>
+              <p>Genes and life experience both shape the ageing brain. This project maps which brain regions are influenced more by each.</p>
+              <p>Each brain is represented as a graph, with regions as nodes and their connections as links. A graph neural network compares pairs of twins and learns to tell identical from non-identical pairs. The regions it relies on point to where genetic influence is strongest.</p>
+              <p class="meth"><strong>Methods:</strong> graph neural networks, cross-modal attention, structural and diffusion MRI</p>
+              <p><a href="https://github.com/LCanas/Graph-based-BrainHeritability">Code on GitHub</a></p>
+            </div>
+          </article>
+          <article class="proj">
+            <a class="zoom" href="assets/img/project-brain-arteries.jpg" aria-label="Enlarge the figure: Using deep learning to assess brain artery morphology on MRI"><img src="assets/img/project-brain-arteries.jpg" alt="Brain MRI with white matter lesions in yellow, beside a three-dimensional view of the brain arteries" width="945" height="527"></a>
+            <div>
+              <h4>Using deep learning to assess brain artery morphology on MRI</h4>
+              <p class="who">Alina Yagafarova, 2026. With Jon Cleary and Maria Zuluaga.</p>
+              <p>White matter lesions are common signs of ageing and small vessel disease, but how they relate to the brain's arteries is still unclear.</p>
+              <p>This project uses deep learning to predict the amount of damage in the area each artery supplies from images of the arteries. It then tests whether the link with vessel shape remains after allowing for age, and compares twins to explore genetic influence.</p>
+              <p class="meth"><strong>Methods:</strong> MR angiography, T2-FLAIR MRI, 3D residual networks, occlusion sensitivity</p>
+            </div>
+          </article>
+          <p class="source">These projects use data from <a href="https://twinsuk.ac.uk">TwinsUK</a>.</p>
+        </section>
+        <section class="topic" id="tbm">
+          <h3>Tuberculous meningitis</h3>
+          <article class="proj">
+            <a class="zoom" href="assets/img/project-tbm.png" aria-label="Enlarge the figure: Phenotyping brain changes in tuberculous meningitis, with and without HIV"><img src="assets/img/project-tbm.png" alt="Diagram of a model that combines brain MRI and clinical data to predict severity, then finds relevant features and patient subgroups" width="846" height="562"></a>
+            <div>
+              <h4>Phenotyping brain changes in tuberculous meningitis, with and without HIV</h4>
+              <p class="who">With Marc Modat.</p>
+              <p>Tuberculous meningitis is hard to diagnose, and its course is harder to predict in people with other conditions such as HIV. This project looks for the brain changes that mark severe disease, and asks whether they differ in people living with HIV.</p>
+              <p>A deep learning model combines MRI and clinical data to predict a clinical severity score (the MRC score). Interpretability methods show which brain regions the model relies on, and clustering looks for subgroups of patients.</p>
+              <p class="meth"><strong>Methods:</strong> ResNet and DenseNet classifiers, saliency maps, occlusion sensitivity, clustering</p>
+              <p><a href="disease-progression-deep-learning.html">My research on tuberculous meningitis</a></p>
+            </div>
+          </article>
+        </section>
+        <section class="topic" id="covid">
+          <h3>COVID-19</h3>
+          <article class="proj">
+            <a class="zoom" href="assets/img/msc-imputation.png" aria-label="Enlarge the figure: Imputation of missing data for the intelligent early diagnosis of COVID-19"><img src="assets/img/msc-imputation.png" alt="Pipeline from training data with missing values, through imputation and classification models, to an early detection tool" width="418" height="208"></a>
+            <div>
+              <h4>Imputation of missing data for the intelligent early diagnosis of COVID-19</h4>
+              <p class="who">La'Raib Wayn, MEng in Biomedical Engineering. With Marc Modat.</p>
+              <p>Health records and self-reported data often have gaps. This project compares ways of filling in missing values, paired with different classification models, and carries the best combination into an early detection tool for COVID-19.</p>
+              <p class="meth"><strong>Methods:</strong> data imputation, model comparison, classification</p>
+            </div>
+          </article>
+          <article class="proj">
+            <a class="zoom" href="assets/img/msc-prognosis.png" aria-label="Enlarge the figure: COVID-19 prognosis: hospitalisation and patient outcomes"><img src="assets/img/msc-prognosis.png" alt="Icon of a bar chart and a virus" width="264" height="284"></a>
+            <div>
+              <h4>COVID-19 prognosis: hospitalisation and patient outcomes</h4>
+              <p class="who">Emily Hart, medical student. With Marc Modat.</p>
+              <p>A study of the prognosis of COVID-19, focused on hospital admission and patient outcomes.</p>
+            </div>
+          </article>
+        </section>
+      </details>
+
+      <details class="status" id="ongoing">
+        <summary><h2>Ongoing</h2><span>Projects under way</span></summary>
+        <div class="topic"><p>Ongoing projects will be listed here soon.</p></div>
+      </details>
+
+      <details class="status" id="open">
+        <summary><h2>Open</h2><span>Projects for new students</span></summary>
+        <div class="topic"><p>Interested in imaging, twins and healthy ageing? Email me to discuss a project.</p>
+        <a class="btn" href="mailto:liane.dos_santos_canas@kcl.ac.uk?subject=Student%20project">Email me</a></div>
+      </details>
+      <div class="end"></div>
+    </div>
+  </main>
+
+  <footer>
+    <ul class="links">
+      <li><a href="mailto:liane.dos_santos_canas@kcl.ac.uk">liane.dos_santos_canas@kcl.ac.uk</a></li>
+      <li><a href="https://github.com/LCanas">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/liane-canas-8432717b/">LinkedIn</a></li>
+      <li><a href="https://www.kcl.ac.uk/people/liane-canas">King's profile</a></li>
+    </ul>
+    <p>© 2026 Liane S. Canas</p>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaussian Processes for Disease Progression | Liane S. Canas</title>
+  <meta name="claude:search" content="Gaussian process models for staging, diagnosis and prognosis of prion disease from brain imaging.">
+  <meta name="description" content="Gaussian process models for staging, diagnosis and prognosis of prion disease from brain imaging.">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="side">
+    <a class="brand" href="index.html"><img src="assets/img/icon.png" alt="" width="240" height="146">Liane S. Canas</a>
+    <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="group"><span>Research</span>
+          <ul>
+            <li><a href="covid-symptoms-study.html">COVID Symptoms Study</a></li>
+            <li><a href="gaussian-processes-for-disease-progression.html" aria-current="page">Gaussian Processes for Disease Progression</a></li>
+            <li><a href="disease-progression-deep-learning.html">Disease Progression &amp; Deep Learning</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#software">Software</a></li>
+        <li><a href="student-projects.html">Student projects</a></li>
+        <li><a href="talks.html">Talks</a></li>
+        <li><a href="work-with-me.html">Work with me</a></li>
+      </ul>
+    </nav>
+    <div class="out"><a href="https://github.com/LCanas">GitHub</a><br><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Google Scholar</a><br><a href="https://www.linkedin.com/in/liane-canas-8432717b/">LinkedIn</a><br><a href="https://www.kcl.ac.uk/people/liane-canas">King's profile</a></div>
+  </header>
+
+  <main id="content">
+    <div class="title"><h1>Gaussian Processes for Disease Progression</h1></div>
+    <section class="band"><div class="split" style="--fig:.62fr">
+      <div>
+        <p>Prion diseases are a set of <b>very rare neurodegenerative conditions</b> which show a very <b>high rate of progression</b> and highly <b>heterogeneous phenotypes</b>.</p>
+        <p>Patients typically die between 6 months and 2 years after onset, which limits the capacity to acquire data and study disease evolution. As a result, prion diseases are often mistaken for other forms of dementia, with a high rate of underdiagnosed cases.</p>
+        <p><strong>Most current machine learning approaches</strong> for diagnosing dementia are <b>unsuitable for prion diseases</b> because they rely on consistent brain feature patterns and monotonic behaviour.</p>
+        <p>This gap inspired my PhD project, where I developed machine learning pipelines for automatic extraction of imaging biomarkers from multiple MRI pulse sequences, and for differential diagnosis and prognosis of inherited prion disease (IPD) and sporadic Creutzfeldt-Jakob disease (sCJD).</p>
+      </div>
+      <img src="assets/img/prion-scan.png" alt="Brain scan of a patient with prion disease, with an arrow marking an affected region" width="418" height="504">
+    </div></section>
+    <div class="wrap">
+      <h2 class="label">Main projects</h2>
+      <section class="project">
+        <h2>Automatic kernel design</h2>
+        <div class="split" style="--fig:1.4fr">
+          <div>
+            <p>A depth-first search approach, combined with a pre-pruned tree structure, is used to identify optimal kernel functions. At each layer of the search tree, a greedy selection algorithm chooses the kernel with the highest score, but the method also allows for the possibility that alternative branches may outperform previous selections in subsequent layers.</p>
+            <p>Kernel evaluation relies on a newly introduced energy function, which incorporates model accuracy on a validation set as well as a complexity penalty based on the Bayesian Information Criterion (BIC). This framework uses both performance and model simplicity to guide kernel selection.</p>
+            <p class="source">Details: <a href="https://doi.org/10.1117/12.2293242">Gaussian processes with optimal kernel construction for neuro-degenerative clinical onset prediction</a></p>
+          </div>
+          <img src="assets/img/kernel-design.png" alt="Diagram of the kernel search: candidate kernels feed a Gaussian process, are scored, and the best model is tested on new data" width="880" height="528">
+        </div>
+      </section>
+      <section class="project">
+        <h2>Multi-kernel learning for prion disease</h2>
+        <div class="split" style="--fig:1.2fr">
+          <div>
+            <p>The heterogeneity and rarity of prion disease, and the limited data that result, challenge the accuracy of existing patient staging models. To address these limitations, a stratification model based on Gaussian process (GP) models is proposed, enabling reliable disease staging even with small samples.</p>
+            <p>The approach includes a subject-specific, multi-modal feature extraction strategy to normalise biomarker data across individuals and reduce the impact of inter-subject variability. It is compared with alternative feature selection schemes for GP modelling, such as automatic relevance determination (ARD).</p>
+            <p>The model was more effective than the other approaches at identifying subjects at clinical onset (CO).</p>
+            <p class="source">Details: <a href="https://lld-workshop.github.io/2017/papers/LLD_2017_paper_43.pdf">LLD workshop paper, NeurIPS 2017 (PDF)</a></p>
+          </div>
+          <img src="assets/img/multi-kernel-results.png" alt="Line chart of predicted probability by disease stage. The proposed model peaks at clinical onset, the observed class, while the two comparison models peak earlier" width="726" height="654">
+        </div>
+      </section>
+      <section class="project">
+        <h2>Differential diagnosis and prognosis of prion disease</h2>
+        <h3>Differential diagnosis</h3>
+        <div class="split" style="--fig:1.45fr">
+          <div>
+            <p>Prion diseases are commonly mistaken for other types of dementia, which results in a <b>higher rate of undiagnosed</b> subjects.</p>
+            <p>We performed differential diagnosis of prion diseases, including IPD and sCJD, from healthy controls (HC) and young-onset Alzheimer's disease (YOAD).</p>
+            <p>The results indicate that <strong>75%</strong> of the YOAD subjects were correctly labelled, with a probability of <strong>0.61</strong> of being YOAD. Uncertainty was higher when separating IPD from YOAD.</p>
+          </div>
+          <img src="assets/img/differential-diagnosis.gif" alt="Rotating three-dimensional chart comparing actual and predicted labels for healthy controls, YOAD, sCJD and IPD" width="810" height="630">
+        </div>
+        <h3>Biomarker modelling and prognosis</h3>
+        <div class="split" style="--fig:1.6fr">
+          <div>
+            <p>Stratifying subjects by symptom severity, or by how close they are to clinical onset, can be <b>interpreted as the subject's prognosis</b>.</p>
+            <p>Diagnosing CJD at an early stage <strong>would enable patients to be involved in clinical trials</strong>. This is currently challenging, as patients can die less than 12 months after diagnosis.</p>
+            <p>The model <b>successfully identifies</b> small changes linked to asymptomatic subjects and the severe stages of the disease, but <b>struggles to differentiate clinical onset</b> from mild stages. Performance is limited by the lack of data on the CO class and the overall imbalance of the dataset.</p>
+          </div>
+          <img src="assets/img/prognosis.png" alt="Three-dimensional chart comparing actual and predicted disease stages, from healthy controls to symptomatic stages" width="1036" height="704">
+        </div>
+        <p class="source" style="margin-top:32px">Details: <a href="https://www.sciencedirect.com/science/article/pii/S2213158219303985">Prion disease diagnosis using subject-specific imaging biomarkers within a multi-kernel Gaussian process</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <ul class="links">
+      <li><a href="mailto:liane.dos_santos_canas@kcl.ac.uk">liane.dos_santos_canas@kcl.ac.uk</a></li>
+      <li><a href="https://github.com/LCanas">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/liane-canas-8432717b/">LinkedIn</a></li>
+      <li><a href="https://www.kcl.ac.uk/people/liane-canas">King's profile</a></li>
+    </ul>
+    <p>© 2026 Liane S. Canas</p>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>
