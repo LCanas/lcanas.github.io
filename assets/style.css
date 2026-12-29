@@ -54,6 +54,8 @@ main,footer{margin-left:var(--side)}
 .title,.band,.invite,.wrap:not(.soft)>:not(.status,.events),.events>*{padding-inline:var(--in)}
 .title{padding-top:clamp(40px,5vw,72px)}
 .band{padding-block:26px clamp(20px,2vw,32px)}
+.band .split{align-items:center}
+.band .split>img:not(.photo){width:auto;max-width:min(100%,420px);max-height:330px;justify-self:center}
 .band p{font-size:18px;line-height:1.5}
 .band>p{max-width:42em}
 .photo{width:100%;filter:saturate(.92);aspect-ratio:1;object-fit:cover;object-position:52% 25%;border-radius:50%}
@@ -65,7 +67,17 @@ main,footer{margin-left:var(--side)}
 .project:nth-of-type(3n+2){--a:#ccd9f1;--b:#e8eefa;--t:#1f3f75}
 .project:nth-of-type(3n){--a:#d3dade;--b:#edf0f2;--t:#3f4b53}
 .project>h2,.project>div>h2{font-size:clamp(23px,2vw,28px);line-height:1.08;margin-bottom:20px;max-width:24em;color:var(--t)}
-.project img{max-height:560px;width:100%;object-fit:contain}
+.pic{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.pic>img,.pic>figure{justify-self:center}
+.pic.alt>div{order:2}
+.pic h2{font-size:clamp(23px,2vw,28px);line-height:1.08;margin-bottom:18px;color:var(--t)}
+.project .pic h3{margin:0 0 14px}
+.pic+.pic{margin-top:clamp(44px,4.4vw,72px)}
+.project>h2+.pic,.project>p+.pic,.project>.source+.pic{margin-top:clamp(28px,3vw,44px)}
+.pic p,.pic li{max-width:40em}
+.project img{width:auto;max-width:min(100%,460px);max-height:380px;object-fit:contain;margin-inline:auto;cursor:zoom-in}
+.pic figure img{max-height:470px}
+.pic figcaption{text-align:center;max-width:26em;margin-inline:auto}
 .project .split{align-items:center}
 .project>:last-child{margin-bottom:0}
 .project h3{margin:36px 0 14px;color:var(--t)}
@@ -163,7 +175,7 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 #talks :focus-visible{outline-color:var(--health)}
 .areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(20px,2.2vw,34px)}
 .area{position:relative}
-.area img{width:100%;aspect-ratio:4/3;object-fit:contain;margin-bottom:16px}
+.area img{width:100%;height:clamp(170px,14vw,250px);object-fit:contain;margin-bottom:20px}
 .area h3{font-size:19px;line-height:1.2;margin-bottom:6px}
 .area h3 a{text-decoration:none;color:inherit}
 .area h3 a::after{content:"";position:absolute;inset:0}
@@ -237,7 +249,7 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-content:center;gap:24px clamp(36px,5vw,84px);align-items:center}
 .proj.flip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .proj.flip .fig{order:2}
-.proj .fig{width:100%;max-width:600px;justify-self:center}
+.proj .fig{width:100%;max-width:min(82%,460px);justify-self:center}
 .proj+.proj{margin-top:clamp(56px,6vw,88px)}
 .proj h4{font-size:23px;line-height:1.2;margin-bottom:4px;letter-spacing:-.01em}
 .proj p{margin:0 0 9px;max-width:42em}
@@ -249,8 +261,11 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 /* Animated project figures: Liane's drawings in layers, with clear backgrounds */
 .fig svg,.fig img{width:100%;height:auto;display:block}
 .fig svg{overflow:visible}
-.proj .fig.slim{max-width:430px}
+.proj .fig.slim{max-width:min(56%,290px)}
 .fig .scans{overflow:hidden;border-radius:18px;background:#000}
+.fig text.cap{font-size:20px;fill:#e6eeea;letter-spacing:0}
+.region{opacity:0;animation:region 6s ease-in-out infinite}
+@keyframes region{0%,24%,100%{opacity:0}8%,15%{opacity:1}}
 .chevp{fill:none;stroke:#8593ba;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .fig text{font:600 42px var(--font);letter-spacing:-.01em}
 .fig .orange{fill:#c2551b}.fig .teal,.fig .navy{fill:#1f5266}.fig .blue{fill:#33589f}.fig .violet{fill:#7b51a3}.fig .sea{fill:#0f8a7f}.fig .rose{fill:#b8398c}
@@ -268,7 +283,7 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 .scale path{fill:none;stroke:#7b8a92;stroke-width:8;stroke-linecap:round}.scale .tick{stroke:#2b3a41}
 .age{stroke:#fff;stroke-width:5;transform:translateX(var(--to));animation:age 5s cubic-bezier(.5,0,.2,1) infinite}
 .brainage{fill:#d9778a}.heartage{fill:#b3232b}
-.route{fill:none;stroke:#fff;stroke-opacity:.35;stroke-width:16;stroke-linecap:round}
+.route{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:12;stroke-linecap:round}
 .lesion{animation:lesion 1.4s ease-in-out infinite;filter:drop-shadow(0 0 9px #ffe14d)}
 .sweep{animation:sweep 3s linear infinite}
 .occl{fill:rgb(255 214 74/.2);stroke:#ffd64a;stroke-width:6;animation:occl 6s infinite}
@@ -291,7 +306,7 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 @keyframes lesion{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes sweep{to{transform:translateY(660px)}}
 @keyframes sweep2{to{transform:translateY(124px)}}
-@keyframes occl{0%,14%{transform:none}20%,32%{transform:translate(130px,40px)}38%,50%{transform:translate(265px,90px)}56%,68%{transform:translate(170px,220px)}74%,88%{transform:translate(40px,170px)}100%{transform:none}}
+@keyframes occl{0%,14%{transform:none}20%,32%{transform:translate(120px,40px)}38%,50%{transform:translate(240px,30px)}56%,68%{transform:translate(225px,190px)}74%,88%{transform:translate(60px,235px)}100%{transform:none}}
 @keyframes occl2{0%,12%{transform:none}18%,30%{transform:translate(52px,92px)}36%,48%{transform:translate(118px,20px)}54%,66%{transform:translate(142px,104px)}72%,86%{transform:translate(232px,44px)}100%{transform:none}}
 @keyframes gauge{0%,100%{transform:scaleY(.15)}50%,70%{transform:scaleY(.85)}}
 @keyframes halo{0%,60%{opacity:0;transform:none}64%{opacity:.9}88%,100%{opacity:0;transform:scale(1.22,1.7)}}
@@ -338,6 +353,7 @@ dialog.player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 dialog{border:0;border-radius:10px;padding:clamp(14px,2vw,28px);background:#fff;max-width:min(1200px,94vw);max-height:92vh}
 dialog::backdrop{background:rgb(13 25 22/.82)}
 dialog img{max-height:calc(92vh - 110px);width:auto;margin:0 auto 14px}
+dialog.zoom{width:max-content;text-align:center}
 dialog .btn{display:block;margin:0 auto}
 
 /* About, talks, work with me */
@@ -408,13 +424,12 @@ footer :focus-visible{outline-color:var(--health)}
   .side.open{height:auto}
 }
 @media(max-width:1160px){
-  .split,.split.flip{grid-template-columns:minmax(0,1fr)}
+  .split:not(.pic){grid-template-columns:minmax(0,1fr)}
   .photo{max-width:300px}
-  .split>img[src*="prion-scan"]{max-width:min(100%,440px)}
 }
 @media(max-width:760px){
   .area h3{font-size:17.5px}.area p{font-size:15px}
-  .split,.split.flip,.papers,.offer,.papers-home li,.tools li,.proj,.cv{grid-template-columns:minmax(0,1fr)}
+  .split.pic,.split,.papers,.offer,.papers-home li,.tools li,.proj,.cv{grid-template-columns:minmax(0,1fr)}
   .photo{max-width:230px}
   .papers-home img{object-position:left}
   .cv dt,.cv dd{grid-column:1}
@@ -427,8 +442,9 @@ footer :focus-visible{outline-color:var(--health)}
   .soft,.lead-tool,.latest,.event{grid-template-columns:minmax(0,1fr)}
   .lead-tool img{width:92px}
   .proj.flip{grid-template-columns:minmax(0,1fr)}
-  .proj.flip .fig{order:0}
-  .proj .fig{max-width:440px}
+  .proj.flip .fig,.pic.alt>div{order:0}
+  .proj .fig{max-width:min(100%,400px)}
+  .proj .fig.slim{max-width:min(80%,280px)}
   .foot{grid-template-columns:minmax(0,1fr)}
   .icons a{width:88px}
   .thumb{max-width:240px}

@@ -18,6 +18,22 @@ document.querySelectorAll('button.video').forEach(b => b.addEventListener('click
   d.append(f, x); document.body.append(d); d.showModal();
 }));
 
+/* Project figures open larger when pressed */
+document.querySelectorAll('.pic img').forEach(i => {
+  i.tabIndex = 0; i.setAttribute('role', 'button'); i.setAttribute('aria-label', `Enlarge: ${i.alt}`);
+  const open = () => {
+    const d = document.createElement('dialog'), big = document.createElement('img'), x = document.createElement('button');
+    d.className = 'zoom'; big.src = i.src; big.alt = i.alt; big.style.height = `${Math.min(i.naturalHeight * 1.4, innerHeight * .8)}px`;
+    x.className = 'btn'; x.type = 'button'; x.textContent = 'Close';
+    x.addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => { d.remove(); i.focus(); });
+    d.append(big, x); document.body.append(d); d.showModal();
+  };
+  i.addEventListener('click', open);
+  i.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+
 /* A link to part of a closed section opens it */
 const reveal = () => {
   const t = location.hash && document.getElementById(location.hash.slice(1)), d = t && t.closest('details');
