@@ -7,7 +7,7 @@
   <meta name="claude:search" content="Researcher at King's College London developing machine learning models that detect disease earlier and predict how it will progress.">
   <meta name="description" content="Researcher at King's College London developing machine learning models that detect disease earlier and predict how it will progress.">
   <link rel="icon" href="assets/img/favicon.png?v=4dd94ecc">
-  <link rel="stylesheet" href="assets/style.css?v=1279e111">
+  <link rel="stylesheet" href="assets/style.css?v=7e5d8b21">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -93,35 +93,30 @@
         </div>
       </section>
 
-      <section>
+      <section class="publications">
         <h2>Selected publications</h2>
-        <ul class="papers-home">
-          <li><img src="assets/img/tbm-pipeline.png?v=7d638d46" alt="Patient timeline from the paper" width="862" height="475"><div><a href="https://doi.org/10.1038/s41598-024-68308-8">Computer-aided prognosis of tuberculous meningitis combining imaging and non-imaging data</a><em>Scientific Reports, 2024</em><p>Forecasts disease progression from MRI and clinical data, and is designed to cope with missing data.</p></div></li>
-          <li><img src="assets/img/paper-post-covid.png?v=f1749a60" alt="Symptoms linked to long COVID clusters" width="600" height="606"><div><a href="https://doi.org/10.1016/S2589-7500(23)00056-0">Profiling post-COVID-19 condition across different variants of SARS-CoV-2</a><em>The Lancet Digital Health, 2023</em><p>Identifies distinct long COVID symptom profiles by viral variant and vaccination status.</p></div></li>
-          <li><img src="assets/img/paper-early-detection.png?v=21f043f9" alt="Radar charts of symptoms by age group" width="726" height="642"><div><a href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500%2821%2900131-X/fulltext">Early detection of COVID-19 in the UK using self-reported symptoms</a><em>The Lancet Digital Health, 2021</em><p>Predicts the probability of infection from one to three days of self-reported symptoms.</p></div></li>
-          <li><img src="assets/img/paper-prion-diagnosis.png?v=4b57f061" alt="Predicted against actual disease stage" width="726" height="372"><div><a href="https://www.sciencedirect.com/science/article/pii/S2213158219303985">Prion disease diagnosis using subject-specific imaging biomarkers within a multi-kernel Gaussian process</a><em>NeuroImage: Clinical, 2019</em><p>Stages prion disease from brain imaging and helps distinguish it from other forms of dementia.</p></div></li>
-        </ul>
+        <div class="paper-grid">
+          <a class="paper lead-paper" href="https://doi.org/10.1038/s41598-024-68308-8"><span class="paper-fig"><img src="assets/img/tbm-pipeline.png?v=7d638d46" alt="Patient timeline from the paper" width="862" height="475"></span><span class="paper-text"><span class="paper-logo"><img src="assets/img/journals/scientific-reports.svg?v=d3c533c1" alt=""></span><span class="paper-title">Computer-aided prognosis of tuberculous meningitis combining imaging and non-imaging data</span><span>Forecasts disease progression from MRI and clinical data, and is designed to cope with missing data.</span><span class="paper-where">Scientific Reports, 2024</span></span></a>
+          <a class="paper" href="https://doi.org/10.1016/S2589-7500(23)00056-0"><span class="paper-fig"><img src="assets/img/paper-post-covid.png?v=f1749a60" alt="Symptoms linked to long COVID clusters" width="600" height="606"></span><span class="paper-text"><span class="paper-logo"><img src="assets/img/journals/lancet.svg?v=f0ee3c9e" alt=""></span><span class="paper-title">Profiling post-COVID-19 condition across different variants of SARS-CoV-2</span><span>Identifies distinct long COVID symptom profiles by viral variant and vaccination status.</span><span class="paper-where">The Lancet Digital Health, 2023</span></span></a>
+          <a class="paper" href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500%2821%2900131-X/fulltext"><span class="paper-fig"><img src="assets/img/paper-early-detection.png?v=21f043f9" alt="Radar charts of symptoms by age group" width="726" height="642"></span><span class="paper-text"><span class="paper-logo"><img src="assets/img/journals/lancet.svg?v=f0ee3c9e" alt=""></span><span class="paper-title">Early detection of COVID-19 in the UK using self-reported symptoms</span><span>Predicts the probability of infection from one to three days of self-reported symptoms.</span><span class="paper-where">The Lancet Digital Health, 2021</span></span></a>
+          <a class="paper" href="https://www.sciencedirect.com/science/article/pii/S2213158219303985"><span class="paper-fig"><img src="assets/img/paper-prion-diagnosis.png?v=4b57f061" alt="Predicted against actual disease stage" width="726" height="372"></span><span class="paper-text"><span class="paper-logo">NeuroImage: Clinical</span><span class="paper-title">Prion disease diagnosis using subject-specific imaging biomarkers within a multi-kernel Gaussian process</span><span>Stages prion disease from brain imaging and helps distinguish it from other forms of dementia.</span><span class="paper-where">NeuroImage: Clinical, 2019</span></span></a>
+        </div>
         <p class="more"><a href="https://scholar.google.com/citations?user=jtfUvzYAAAAJ&amp;hl=en">Full list on Google Scholar</a></p>
       </section>
 
-      <section id="software">
-        <div class="mention">
-          <img src="assets/img/xnat-brain-qc.png?v=b2a2b07a" alt="" width="256" height="256">
-          <div><h2>Software</h2>
-          <p>I also build research tools, from an MRI quality-check app to open code for brain heritability.</p></div>
-          <a class="btn" href="software.html">See my software</a>
-        </div>
-      </section>
-
-      <section id="talks">
-        <h2>Talks</h2>
-        <div class="split flip talk-home">
+      <section class="duo">
+        <div class="duo-talk" id="talks">
+          <h2>Latest talk</h2>
           <button class="video" type="button" data-id="gUR6CHPv6iQ" aria-label="Play video: Next Generation Preventative Healthcare"><img src="assets/img/video-ai-frontiers.jpg?v=a0ec6875" alt=""></button>
-          <div>
-            <h3>Next-generation preventative healthcare: trajectory modelling for improved personalised health management</h3>
-            <p>AI Frontiers, King's Institute for Artificial Intelligence, February 2026</p>
-            <a class="btn quiet" href="talks.html">See all talks</a>
-          </div>
+          <h3>Next-generation preventative healthcare: trajectory modelling for improved personalised health management</h3>
+          <p>AI Frontiers, King's Institute for Artificial Intelligence, February 2026</p>
+          <a class="btn" href="talks.html">See all talks</a>
+        </div>
+        <div class="duo-soft" id="software">
+          <img src="assets/img/xnat-brain-qc.png?v=b2a2b07a" alt="" width="256" height="256">
+          <h2>Software</h2>
+          <p>I also build research tools, from an MRI quality-check app to open code for brain heritability.</p>
+          <a class="btn" href="software.html">See my software</a>
         </div>
       </section>
     </div>
