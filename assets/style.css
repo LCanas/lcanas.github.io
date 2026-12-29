@@ -162,15 +162,15 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 .lead-tool .btn:hover{background:var(--health);border-color:var(--health)}
 .green-tool{background:linear-gradient(105deg,#c5e6d3,#e6f4ec)}
 .grey-tool{background:linear-gradient(105deg,#d3dade,#e9edef)}
-.blue-tint{background:linear-gradient(105deg,#ccd9f1,#e8eefa)}
-.green-tint{background:linear-gradient(105deg,#c5e6d3,#e6f4ec)}
 .soft .source{grid-column:1/-1;margin:0;padding:30px var(--in) 44px}
 
 /* Home: each section has its own background, in tints of the animation's colours */
 .home>section,.home+.invite{max-width:none;padding:clamp(60px,6.4vw,100px) max(var(--gut),min((100% - 1500px)/2,9%))}
 .home h2,.home+.invite h2{text-align:center;margin-bottom:clamp(28px,3vw,44px)}
 #research{background:linear-gradient(180deg,#cdebda,#eef8f2 55%,#fff);text-align:center}
-.home+.invite{background:linear-gradient(135deg,#ffe0d4,#fff1e6 60%,#fdf6e3);text-align:center}
+.home+.invite{background:linear-gradient(135deg,#bfe3cf,#dff1e7 60%,#edf7f1);text-align:center}
+.home+.invite .actions{justify-content:center}
+.home+.invite .more{margin-top:22px}
 .home+.invite h2{margin-bottom:14px}
 .home+.invite p{margin-inline:auto}
 .home .more{text-align:center}
@@ -402,7 +402,9 @@ dialog .btn{display:block;margin:0 auto}
 .event p a{color:var(--ink);font-weight:600}
 .thumb{border-radius:8px;overflow:hidden;box-shadow:0 5px 16px rgb(17 26 23/.14);background:#fff}
 .thumb img,.thumb .video{width:100%;aspect-ratio:16/9;object-fit:cover}
-.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,60px) clamp(32px,4vw,60px);padding-bottom:20px}
+.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding-bottom:28px}
+/* each paper sits in its own box */
+.papers article{padding:24px 26px 26px;background:#fff;border:2px solid #b9c8c0;border-radius:12px}
 .papers h3{margin-bottom:6px}
 .papers p{margin:0}
 .preview{height:220px;overflow:hidden;margin-bottom:18px}
