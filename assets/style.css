@@ -63,9 +63,9 @@ main,footer{margin-left:var(--side)}
 .split.flip{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
 .label{margin:clamp(52px,6vw,84px) 0 26px}
 /* Research projects: each one is a band of colour from edge to edge, in turn green, navy and grey */
-.project{--a:#c5e6d3;--b:#e6f4ec;--t:#14603a;padding-block:clamp(40px,4.4vw,72px);background:linear-gradient(105deg,var(--a),var(--b))}
-.project:nth-of-type(3n+2){--a:#ccd9f1;--b:#e8eefa;--t:#1f3f75}
-.project:nth-of-type(3n){--a:#d3dade;--b:#edf0f2;--t:#3f4b53}
+.project{--a:#edf7f1;--t:#14603a;padding-block:clamp(40px,4.4vw,72px);background:linear-gradient(180deg,var(--a),#fff min(420px,60%))}
+.project:nth-of-type(3n+2){--a:#eef3fc;--t:#1f3f75}
+.project:nth-of-type(3n){--a:#f1f4f5;--t:#3f4b53}
 .project>h2,.project>div>h2{font-size:clamp(23px,2vw,28px);line-height:1.08;margin-bottom:20px;max-width:24em;color:var(--t)}
 .pic{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 .pic>img,.pic>figure{justify-self:center}
@@ -158,6 +158,8 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 .lead-tool .btn:hover{background:var(--health);border-color:var(--health)}
 .green-tool{background:linear-gradient(105deg,#c5e6d3,#e6f4ec)}
 .grey-tool{background:linear-gradient(105deg,#d3dade,#e9edef)}
+.blue-tint{background:linear-gradient(105deg,#ccd9f1,#e8eefa)}
+.green-tint{background:linear-gradient(105deg,#c5e6d3,#e6f4ec)}
 .soft .source{grid-column:1/-1;margin:0;padding:30px var(--in) 44px}
 
 /* Home: each section has its own background, in tints of the animation's colours */
@@ -237,8 +239,8 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 #previous summary{background:linear-gradient(100deg,#0f3d2b,#1d7a45 70%,#3f9a68)}
 #ongoing summary{background:linear-gradient(100deg,#39434a,#5a6770 70%,#73818a)}
 #open summary{background:linear-gradient(100deg,#0e1f3f,#1f3f75 70%,#38609f)}
-.topic{padding:clamp(36px,4vw,60px) max(var(--gut),min((100% - 1400px)/2,12%)) clamp(44px,5vw,76px);background:linear-gradient(105deg,var(--tint),var(--tint2))}
-#twins{--tint:#c5e6d3;--tint2:#e6f4ec}#tbm,#open .topic{--tint:#ccd9f1;--tint2:#e8eefa}#covid,#ongoing .topic{--tint:#d3dade;--tint2:#edf0f2}
+.topic{padding:clamp(36px,4vw,60px) max(var(--gut),min((100% - 1400px)/2,12%)) clamp(44px,5vw,76px);background:linear-gradient(180deg,var(--tint),#fff min(420px,60%))}
+#twins{--tint:#edf7f1}#tbm,#open .topic{--tint:#eef3fc}#covid,#ongoing .topic{--tint:#f1f4f5}
 .topic>h3{font-size:clamp(23px,2vw,28px);margin-bottom:clamp(28px,3vw,44px);color:#14603a}
 #tbm>h3{color:#1f3f75}#covid>h3{color:#46525a}
 .topic>:last-child{margin-bottom:0}
@@ -250,7 +252,7 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 .proj.flip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .proj.flip .fig{order:2}
 .proj .fig{width:100%;max-width:min(82%,460px);justify-self:center}
-.proj+.proj{margin-top:clamp(56px,6vw,88px)}
+.proj+.proj{margin-top:clamp(40px,4vw,60px);padding-top:clamp(40px,4vw,60px);border-top:1px solid var(--line)}
 .proj h4{font-size:23px;line-height:1.2;margin-bottom:4px;letter-spacing:-.01em}
 .proj p{margin:0 0 9px;max-width:42em}
 .proj p:last-child{margin-bottom:0}
@@ -261,6 +263,7 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 /* Animated project figures: Liane's drawings in layers, with clear backgrounds */
 .fig svg,.fig img{width:100%;height:auto;display:block}
 .fig svg{overflow:visible}
+.fig image[href*="/body.webp"]{filter:brightness(.86) contrast(1.1)}   /* keeps the pale bodies visible on white */
 .proj .fig.slim{max-width:min(56%,290px)}
 .fig .scans{overflow:hidden;border-radius:18px;background:#000}
 .fig text.cap{font-size:20px;fill:#e6eeea;letter-spacing:0}
