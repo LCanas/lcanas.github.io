@@ -30,7 +30,7 @@ strong{font-weight:650}
 .skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:20}
 
 /* Tabs on the left */
-.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:#fff;padding:30px 20px 28px 30px;overflow-y:auto;display:flex;flex-direction:column}
+.side{width:var(--side);background:#fff;padding:30px 20px 28px 30px;overflow-y:auto;display:flex;flex-direction:column}
 .brand{display:block;text-decoration:none;font-weight:700;font-size:21px;line-height:1.1;letter-spacing:-.02em}
 .brand img{width:78px;margin-bottom:14px}
 .side button{display:none}
@@ -43,10 +43,11 @@ strong{font-weight:650}
 .side nav a[aria-current]::before{content:"";position:absolute;left:-30px;top:9px;bottom:9px;width:5px;background:var(--green)}
 .side .group{margin:18px 0;padding:16px 0;border-block:1px solid var(--line)}
 .side .group span{display:block;padding-bottom:4px;font-size:14.5px;color:var(--soft)}
-.side .out{font-size:15px;line-height:1.75}
-.side .out a{text-decoration:none;color:var(--soft)}
-.side .out a:hover{color:var(--ink);text-decoration:underline}
-main,footer{margin-left:var(--side)}
+/* The menu stays in view beside the page, then makes way for the footer, which spans the full width */
+@media(min-width:901px){
+  .page{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
+  .side{position:sticky;inset:0 auto auto 0;height:100vh;align-self:start}
+}
 
 /* Shared page pieces */
 /* pages use the full width, with the content centred on wide screens */
@@ -73,7 +74,7 @@ main,footer{margin-left:var(--side)}
 .pic h2{font-size:clamp(23px,2vw,28px);line-height:1.08;margin-bottom:18px;color:var(--t)}
 .project .pic h3{margin:0 0 14px}
 .pic+.pic{margin-top:clamp(44px,4.4vw,72px)}
-.project>h2+.pic,.project>p+.pic,.project>.source+.pic{margin-top:clamp(28px,3vw,44px)}
+.project>h2+.pic,.project>p+.pic,.project>.pub+.pic{margin-top:clamp(28px,3vw,44px)}
 .pic p,.pic li{max-width:40em}
 .project img{width:auto;max-width:min(100%,460px);max-height:380px;object-fit:contain;margin-inline:auto;cursor:zoom-in}
 .pic figure img{max-height:470px}
@@ -84,6 +85,17 @@ main,footer{margin-left:var(--side)}
 .project h2+h3{margin-top:0}
 .source{font-size:16px;color:var(--soft);line-height:1.55}
 .source a{color:var(--ink);font-weight:600}
+/* Paper behind a project: journal logo, title and link in one panel */
+.pub{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;max-width:860px;margin:28px 0 0;padding:22px 26px;background:#fff;border:2px solid var(--t);border-radius:10px;text-decoration:none;transition:box-shadow .15s}
+.pub:hover{color:var(--ink);box-shadow:0 8px 24px rgb(17 26 23/.16)}
+.pub-logo{flex:0 0 170px}
+.project .pub-logo img{width:100%;max-width:170px;max-height:76px;margin:0;object-position:left;cursor:pointer}
+.pub-name{font-size:23px;font-weight:700;line-height:1.1}
+.pub-text{flex:1 1 260px}
+.pub-text>span{display:block}
+.pub-where{font-size:16px;color:var(--soft)}
+.pub-title{margin:3px 0 8px;font-size:19px;font-weight:650;line-height:1.28}
+.pub-go{font-weight:650;color:var(--t);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 figure{margin:0}
 figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 .btn{display:inline-block;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:4px;padding:9px 18px;font:600 16.5px/1.3 var(--font);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
@@ -224,7 +236,7 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes barr{0%,100%{transform:scaleY(.62)}50%{transform:scaleY(1)}}
 
-/* Student projects: each status opens and closes. Colour separates the parts, with no boxes or lines. */
+/* Student projects: each status opens and closes. Colour separates the topics and a line separates the projects. */
 .wrap:has(>.status){padding-inline:0}
 .status~.end{display:none}
 .status:first-child{margin-top:clamp(24px,3vw,40px)}
@@ -240,7 +252,7 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 #ongoing summary{background:linear-gradient(100deg,#39434a,#5a6770 70%,#73818a)}
 #open summary{background:linear-gradient(100deg,#0e1f3f,#1f3f75 70%,#38609f)}
 .topic{padding:clamp(36px,4vw,60px) max(var(--gut),min((100% - 1400px)/2,12%)) clamp(44px,5vw,76px);background:linear-gradient(180deg,var(--tint),#fff min(420px,60%))}
-#twins{--tint:#edf7f1}#tbm,#open .topic{--tint:#eef3fc}#covid,#ongoing .topic{--tint:#f1f4f5}
+#twins{--tint:#edf7f1;--rule:#6fae8a}#tbm,#open .topic{--tint:#eef3fc;--rule:#7f9bcb}#covid,#ongoing .topic{--tint:#f1f4f5;--rule:#8d9aa2}
 .topic>h3{font-size:clamp(23px,2vw,28px);margin-bottom:clamp(28px,3vw,44px);color:#14603a}
 #tbm>h3{color:#1f3f75}#covid>h3{color:#46525a}
 .topic>:last-child{margin-bottom:0}
@@ -252,7 +264,7 @@ figcaption{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:14px}
 .proj.flip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .proj.flip .fig{order:2}
 .proj .fig{width:100%;max-width:min(82%,460px);justify-self:center}
-.proj+.proj{margin-top:clamp(40px,4vw,60px);padding-top:clamp(40px,4vw,60px);border-top:1px solid var(--line)}
+.proj+.proj{margin-top:clamp(40px,4vw,60px);padding-top:clamp(40px,4vw,60px);border-top:3px solid var(--rule)}
 .proj h4{font-size:23px;line-height:1.2;margin-bottom:4px;letter-spacing:-.01em}
 .proj p{margin:0 0 9px;max-width:42em}
 .proj p:last-child{margin-bottom:0}
@@ -412,6 +424,7 @@ footer :focus-visible{outline-color:var(--health)}
 
 @media(max-width:1100px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
+  .page{display:contents}
   .side{position:sticky;inset:auto;top:0;z-index:10;width:auto;padding:10px 16px;flex-flow:row wrap;align-items:center;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:10px;font-size:19px;padding:0}
   .brand img{width:54px;margin:0}
@@ -419,9 +432,7 @@ footer :focus-visible{outline-color:var(--health)}
   .js .side button{display:block;background:var(--ink);border:0;border-radius:4px;color:#fff;font:600 16.5px var(--font);min-height:44px;padding:0 20px;cursor:pointer}
   .side nav{flex:1 0 100%;margin:10px 0 6px;max-height:calc(100dvh - 90px);overflow-y:auto}
   .side .group{margin:10px 0}
-  .side .out{display:none}
   .js .side:not(.open) nav{display:none}
-  main,footer{margin-left:0}
   :root{--side:0px;--bar:66px}
   .side{height:var(--bar)}
   .side.open{height:auto}

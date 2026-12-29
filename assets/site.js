@@ -19,7 +19,7 @@ document.querySelectorAll('button.video').forEach(b => b.addEventListener('click
 }));
 
 /* Project figures open larger when pressed */
-document.querySelectorAll('.pic img').forEach(i => {
+document.querySelectorAll('.pic img:not(.pub img)').forEach(i => {
   i.tabIndex = 0; i.setAttribute('role', 'button'); i.setAttribute('aria-label', `Enlarge: ${i.alt}`);
   const open = () => {
     const d = document.createElement('dialog'), big = document.createElement('img'), x = document.createElement('button');

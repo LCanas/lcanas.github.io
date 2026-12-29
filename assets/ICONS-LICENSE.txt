@@ -1,3 +1,6 @@
 Footer icons: Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com
 Licence: https://fontawesome.com/license/free (icons: CC BY 4.0)
 Copyright Fonticons, Inc.
+
+Journal and conference logos (img/journals) are trademarks of their owners, used only to identify where papers were published.
+ORCID iD icon: trademark of ORCID, Inc.
